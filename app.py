@@ -12,7 +12,7 @@ if "GOOGLE_API_KEY" in st.secrets:
 else:
     st.error("من فضلك قم بضبط مفتاح GOOGLE_API_KEY في الإعدادات.")
 
-model = genai.GenerativeModel('gemini-1.5-flash')
+model = genai.GenerativeModel('gemini-1.5-flash-latest')
 
 # إنشاء ذاكرة للمحادثة
 if "messages" not in st.session_state:
