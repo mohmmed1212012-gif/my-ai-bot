@@ -3,7 +3,7 @@ import google.generativeai as genai
 
 # إعداد واجهة الموقع
 st.set_page_config(page_title="روبوت الذكاء الاصطناعي الخاص بي", layout="centered")
-st.title("🤖 مساعدي الذكي")
+st.title("🤖 MEDX1")
 st.write("مرحباً بك! أنا مساعدك الشخصي المدعوم بذكاء Gemini.")
 
 # جلب مفتاح API من إعدادات الاستضافة (سندخله لاحقاً)
@@ -12,7 +12,7 @@ if "GOOGLE_API_KEY" in st.secrets:
 else:
     st.error("من فضلك قم بضبط مفتاح GOOGLE_API_KEY في الإعدادات.")
 
-model = genai.GenerativeModel('gemini-pro')
+model = genai.GenerativeModel('gemini-1.5-flash')
 
 # إنشاء ذاكرة للمحادثة
 if "messages" not in st.session_state:
@@ -24,7 +24,7 @@ for message in st.session_state.messages:
         st.markdown(message["content"])
 
 # منطقة إدخال المستخدم
-if prompt := st.chat_input("اسألني أي شيء..."):
+if prompt := st.chat_input("تفضل اسالني..."):
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
         st.markdown(prompt)
