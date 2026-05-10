@@ -2,7 +2,7 @@ import streamlit as st
 import google.generativeai as genai
 
 # إعداد الصفحة
-st.set_page_config(page_title="مساعدي الذكي", layout="centered")
+st.set_page_config(page_title="انا MEDX", layout="centered")
 st.title("🤖 MEDX1 AI")
 
 # جلب المفتاح وضبط الإعدادات
@@ -12,7 +12,8 @@ else:
     st.error("يرجى ضبط مفتاح الـ API في الإعدادات.")
 
 # استخدام نموذج فلاش الأحدث لضمان التوافق
-model = genai.GenerativeModel('import google.generativeai as genai')
+model = genai.GenerativeModel('gemini-1.5-flash')
+
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
