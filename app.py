@@ -12,7 +12,7 @@ else:
     st.error("يرجى ضبط مفتاح الـ API في الإعدادات.")
 
 # استخدام نموذج فلاش الأحدث لضمان التوافق
-model = genai.GenerativeModel(model_name="gemini-1.5-flash")
+model = genai.GenerativeModel(model_name="gemini-1.5-flash-latest")
 
 if "messages" not in st.session_state:
     st.session_state.messages = []
